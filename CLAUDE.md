@@ -4,25 +4,60 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-A single static web page (`index.html`) deployed to **Cloudflare Pages**. No build step, no framework, no dependencies — the HTML is served as-is. All CSS is inlined in a `<style>` block in `index.html`; assets (currently `logo.svg`) sit alongside it at the repo root and are referenced by relative path.
+A **pnpm-workspace monorepo** of Leikeskus websites, one Astro app per domain, all built on a shared [AstroWind](https://github.com/arthelokyo/astrowind) theme (Astro v6 + Tailwind CSS v4). Each site has slightly different content but the same look and components.
 
-## Deploying
-
-Deploys go through `wrangler` (run via `npx wrangler`; not installed globally). The Cloudflare Pages project is named **`hello-world`** and serves at `https://hello-world-a9x.pages.dev`.
-
-```bash
-# Deploy the current directory to production
-npx wrangler pages deploy . --project-name hello-world --branch main --commit-dirty=true
+```
+apps/
+  leikeskus-ee/        leikeskus.ee — Estonian site (only site scaffolded so far)
+packages/
+  theme/               @leikeskus/theme — shared AstroWind UI + integration
 ```
 
-Each deploy prints a unique preview URL (e.g. `https://<hash>.hello-world-a9x.pages.dev`) in addition to updating the production URL. `--commit-dirty=true` suppresses the warning wrangler emits when the working tree has uncommitted changes; prefer committing before deploying so the deploy matches a known commit.
+To add a site (e.g. `leikeskus.fi`): copy `apps/leikeskus-ee`, change `package.json` name, `src/config.yaml` (site URL + `i18n.language`), and `src/navigation.ts`, then translate `src/pages` / `src/data`.
 
-Auth is interactive: `npx wrangler login` (opens a browser). In a non-interactive context, wrangler instead requires a `CLOUDFLARE_API_TOKEN` env var.
+## Commands
 
-## Notes for editing
+Run from the repo root (pnpm workspace). Node ≥ 22.12 required.
 
-- The logo SVG's wordmark uses the default black fill, so it is invisible on a dark background. It's wrapped in a white `.logo` card for that reason — keep a light backing behind it if the page background stays dark.
-- **Use the official brand palette for all web design** (background is white `#FFFFFF`):
-  - Green `#509B72`, Mint 3 `#6DBD9A`, Mint 3 middle `#4B9D91`, Light copy 3 `#82C1C6`, Dark copy 3 `#306C77`
-  - Ambers: bright `#F6CF46`, middle `#EBBD45`, base `#E9A842`
+```bash
+pnpm install            # install all workspace deps
+pnpm dev:ee             # dev server for leikeskus.ee (localhost:4321)
+pnpm build:ee           # build leikeskus.ee -> apps/leikeskus-ee/dist
+pnpm preview:ee         # preview the built site
+pnpm deploy:ee          # build + deploy leikeskus.ee to Cloudflare Pages
+pnpm -r build           # build every app
+```
 
+Per-app commands also work via filter, e.g. `pnpm --filter @leikeskus/leikeskus-ee astro check`.
+
+## Architecture — the theme/app split (read before editing imports)
+
+The hard part of this repo is how one AstroWind theme is shared across apps. AstroWind is a *template* (not a published package), so it was split deliberately:
+
+- **`packages/theme/src`** holds the shared UI: `components/`, `layouts/`, `utils/`, `assets/` (incl. the brand `images/logo.svg`), `content.config.ts` (collection schemas), and `assets/styles/tailwind.css`. All its internal imports use AstroWind's original `~/...` alias.
+- **`packages/theme/vendor/integration`** is AstroWind's integration. It loads each app's `src/config.yaml` and exposes it as the `astrowind:config` virtual module.
+- **`apps/<site>`** holds only what differs per site: `astro.config.ts`, `src/config.yaml`, `src/navigation.ts`, `src/pages/`, `src/data/` (content), `public/`.
+
+Each app's `astro.config.ts` wires two aliases that make this work:
+- `~` → `packages/theme/src` — so every theme file's `~/...` import resolves into the theme.
+- `astrowind:navigation` → the app's `src/navigation.ts` — the theme layouts (`PageLayout`, `LandingLayout`) import `astrowind:navigation` instead of a hardcoded file, so navigation is per-site. (This is the one place AstroWind's stock `~/navigation` import was changed.)
+
+Config (`astrowind:config`) and content (`src/data/post`, resolved relative to the app root) are naturally per-site and need no aliasing. `tsconfig.json` mirrors the `~` and `astrowind:navigation` paths so the editor/`astro check` agree with the build.
+
+`.npmrc` sets `shamefully-hoist=true` because AstroWind and several Astro integrations assume a flat, npm-style `node_modules` and import transitive deps directly. Don't remove it without re-testing the build.
+
+## Branding
+
+- **Brand palette is in `packages/theme/src/components/CustomStyles.astro`** as `--aw-color-*` CSS variables (light + dark). Primary/secondary/accent use the Leikeskus teal/green palette; dark mode brightens them. This is shared across all sites.
+- The brand colors themselves: Green `#509B72`, Mint 3 `#6DBD9A`, Mint 3 middle `#4B9D91`, Dark copy 3 `#306C77`, Light copy 3 `#82C1C6`, Ambers `#F6CF46`/`#EBBD45`/`#E9A842`. Background white `#FFFFFF`.
+- **Logo** is inlined as SVG in `packages/theme/src/components/Logo.astro`. The wordmark group uses `fill="currentColor"` (so it follows light/dark text color) while the corner squares keep their teal fills.
+
+## Deploying (Cloudflare Pages)
+
+Each site is its own Cloudflare Pages project, deployed via `npx wrangler` (not installed globally). `leikeskus.ee` → project **`leikeskus-ee`**, served at `https://leikeskus-ee.pages.dev`.
+
+```bash
+pnpm deploy:ee   # convenience: build + wrangler pages deploy
+```
+
+Auth is interactive (`npx wrangler login`); non-interactive runs need `CLOUDFLARE_API_TOKEN`. To serve the real domain, add `leikeskus.ee` as a custom domain on the `leikeskus-ee` Pages project (Cloudflare dashboard → the project → Custom domains) and point DNS at Cloudflare.

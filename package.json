@@ -12,6 +12,7 @@
     "build:ee": "pnpm --filter @leikeskus/leikeskus-ee build",
     "preview:ee": "pnpm --filter @leikeskus/leikeskus-ee preview",
     "build": "pnpm -r build",
-    "check": "pnpm -r check"
+    "check": "pnpm -r check",
+    "deploy:ee": "pnpm build:ee && wrangler pages deploy apps/leikeskus-ee/dist --project-name leikeskus-ee --branch main"
   }
 }
