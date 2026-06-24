@@ -1,0 +1,94 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+
+import Hero from '~/components/widgets/Hero.astro';
+import Features from '~/components/widgets/Features.astro';
+import Steps from '~/components/widgets/Steps.astro';
+import CallToAction from '~/components/widgets/CallToAction.astro';
+import BlogLatestPosts from '~/components/widgets/BlogLatestPosts.astro';
+
+const metadata = {
+  title: 'Leikeskus — Avaleht',
+  ignoreTitleTemplate: true,
+};
+---
+
+<Layout metadata={metadata}>
+  <!-- Hero ************************ -->
+
+  <Hero
+    actions={[
+      { variant: 'primary', text: 'Võta ühendust', href: '/contact', icon: 'tabler:mail' },
+      { text: 'Loe lähemalt', href: '#features' },
+    ]}
+  >
+    <Fragment slot="title">
+      Tere tulemast <span class="text-accent">Leikeskusesse</span>
+    </Fragment>
+
+    <Fragment slot="subtitle">
+      Koht, kus hea meel ja kvaliteet kohtuvad. Tutvu meie teenustega ja võta meiega ühendust.
+    </Fragment>
+  </Hero>
+
+  <!-- Features ******************** -->
+
+  <Features
+    id="features"
+    tagline="Miks meie"
+    title="Mida me pakume"
+    subtitle="Lühike ülevaade sellest, mis teeb Leikeskuse eriliseks."
+    items={[
+      {
+        title: 'Kvaliteetne teenus',
+        description: 'Pühendume sellele, et iga külastaja saaks parima võimaliku kogemuse.',
+        icon: 'tabler:star',
+      },
+      {
+        title: 'Sõbralik meeskond',
+        description: 'Meie inimesed on alati valmis aitama ja vastama küsimustele.',
+        icon: 'tabler:users',
+      },
+      {
+        title: 'Mugav asukoht',
+        description: 'Leiad meid hõlpsasti ja saad meiega kiiresti ühendust.',
+        icon: 'tabler:map-pin',
+      },
+    ]}
+  />
+
+  <!-- Steps *********************** -->
+
+  <Steps
+    title="Kuidas alustada"
+    items={[
+      {
+        title: '1. samm: <span class="font-medium">Tutvu teenustega</span>',
+        description: 'Vaata üle, mida me pakume, ja leia endale sobiv.',
+        icon: 'tabler:list-search',
+      },
+      {
+        title: '2. samm: <span class="font-medium">Võta ühendust</span>',
+        description: 'Kirjuta või helista meile — vastame hea meelega.',
+        icon: 'tabler:mail',
+      },
+      {
+        title: 'Valmis!',
+        icon: 'tabler:check',
+      },
+    ]}
+  />
+
+  <!-- Blog ************************ -->
+
+  <BlogLatestPosts title="Viimased uudised" />
+
+  <!-- CTA ************************* -->
+
+  <CallToAction
+    actions={[{ variant: 'primary', text: 'Võta ühendust', href: '/contact', icon: 'tabler:mail' }]}
+  >
+    <Fragment slot="title">Kas sul on küsimusi?</Fragment>
+    <Fragment slot="subtitle">Võta meiega ühendust — aitame hea meelega.</Fragment>
+  </CallToAction>
+</Layout>

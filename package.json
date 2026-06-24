@@ -1,0 +1,17 @@
+{
+  "name": "leikeskus-sites",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Monorepo for the Leikeskus sites (leikeskus.ee, leikeskus.fi, ...) built on a shared AstroWind theme",
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev:ee": "pnpm --filter @leikeskus/leikeskus-ee dev",
+    "build:ee": "pnpm --filter @leikeskus/leikeskus-ee build",
+    "preview:ee": "pnpm --filter @leikeskus/leikeskus-ee preview",
+    "build": "pnpm -r build",
+    "check": "pnpm -r check"
+  }
+}

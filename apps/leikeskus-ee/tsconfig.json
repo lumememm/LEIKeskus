@@ -1,0 +1,12 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "~/*": ["../../packages/theme/src/*"],
+      "astrowind:navigation": ["./src/navigation.ts"]
+    }
+  },
+  "include": [".astro/types.d.ts", "**/*", "../../packages/theme/src/**/*"],
+  "exclude": ["dist/"]
+}

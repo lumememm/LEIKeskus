@@ -1,0 +1,72 @@
+site:
+  name: Leikeskus
+  site: 'https://leikeskus.ee'
+  base: '/'
+  trailingSlash: false
+
+  googleSiteVerificationId: ''
+
+# Default SEO metadata
+metadata:
+  title:
+    default: Leikeskus
+    template: '%s — Leikeskus'
+  description: 'Leikeskus — Eesti.'
+  robots:
+    index: true
+    follow: true
+  openGraph:
+    site_name: Leikeskus
+    images:
+      - url: '~/assets/images/default.png'
+        width: 1200
+        height: 628
+    type: website
+  twitter:
+    handle: ''
+    site: ''
+    cardType: summary_large_image
+
+i18n:
+  language: et
+  textDirection: ltr
+
+apps:
+  blog:
+    isEnabled: true
+    postsPerPage: 6
+
+    post:
+      isEnabled: true
+      permalink: '/%slug%'
+      robots:
+        index: true
+
+    list:
+      isEnabled: true
+      pathname: 'blogi'
+      robots:
+        index: true
+
+    category:
+      isEnabled: true
+      pathname: 'kategooria'
+      robots:
+        index: true
+
+    tag:
+      isEnabled: true
+      pathname: 'silt'
+      robots:
+        index: false
+
+    isRelatedPostsEnabled: true
+    relatedPostsCount: 4
+
+analytics:
+  vendors:
+    googleAnalytics:
+      id: null
+
+ui:
+  theme: 'system'

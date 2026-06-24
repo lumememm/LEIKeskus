@@ -1,0 +1,67 @@
+---
+import '@fontsource-variable/inter';
+
+// 'DM Sans'
+// Nunito
+// Dosis
+// Outfit
+// Roboto
+// Literata
+// 'IBM Plex Sans'
+// Karla
+// Poppins
+// 'Fira Sans'
+// 'Libre Franklin'
+// Inconsolata
+// Raleway
+// Oswald
+// 'Space Grotesk'
+// Urbanist
+---
+
+<style is:inline>
+  /* Leikeskus brand palette
+     Green #509B72 · Amber bright #F6CF46 · Amber #E9A842
+     Mint 3 #6DBD9A · Mint 3 middle #4B9D91
+     Dark copy 3 #306C77 · Light copy 3 #82C1C6 */
+  :root {
+    --aw-font-sans: 'Inter Variable';
+    --aw-font-serif: 'Inter Variable';
+    --aw-font-heading: 'Inter Variable';
+
+    --aw-color-primary: rgb(48 108 119); /* Dark copy 3 */
+    --aw-color-secondary: rgb(75 157 145); /* Mint 3 middle */
+    --aw-color-accent: rgb(80 155 114); /* Green */
+
+    --aw-color-text-heading: rgb(20 48 53);
+    --aw-color-text-default: rgb(28 40 43);
+    --aw-color-text-muted: rgb(28 40 43 / 66%);
+    --aw-color-bg-page: rgb(255 255 255);
+
+    --aw-color-bg-page-dark: rgb(20 48 53);
+
+    ::selection {
+      background-color: rgb(130 193 198 / 45%); /* Light copy 3 */
+    }
+  }
+
+  .dark {
+    --aw-font-sans: 'Inter Variable';
+    --aw-font-serif: 'Inter Variable';
+    --aw-font-heading: 'Inter Variable';
+
+    --aw-color-primary: rgb(109 189 154); /* Mint 3 */
+    --aw-color-secondary: rgb(130 193 198); /* Light copy 3 */
+    --aw-color-accent: rgb(246 207 70); /* Amber bright */
+
+    --aw-color-text-heading: rgb(247, 248, 248);
+    --aw-color-text-default: rgb(229 236 246);
+    --aw-color-text-muted: rgb(229 236 246 / 66%);
+    --aw-color-bg-page: rgb(20 48 53);
+
+    ::selection {
+      background-color: rgb(48 108 119);
+      color: snow;
+    }
+  }
+</style>
