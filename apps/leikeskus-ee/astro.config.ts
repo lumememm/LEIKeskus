@@ -95,5 +95,11 @@ export default defineConfig({
         'astrowind:navigation': path.resolve(__dirname, './src/navigation.ts'),
       },
     },
+    // Fontsource ships a CSS side-effect import (used in CustomStyles.astro).
+    // Without this, dev SSR externalizes it and Node throws "Unknown file
+    // extension .css". Bundling it through Vite fixes the dev server.
+    ssr: {
+      noExternal: [/@fontsource-variable\//],
+    },
   },
 });
