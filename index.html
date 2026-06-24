@@ -13,14 +13,8 @@
       align-items: center;
       justify-content: center;
       gap: 2.5rem;
-      background: #0f0f0f;
+      background: #FFFFFF;
       font-family: system-ui, -apple-system, sans-serif;
-    }
-    .logo {
-      background: #fff;
-      padding: 1.5rem 2rem;
-      border-radius: 1rem;
-      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
     }
     .logo img {
       display: block;
@@ -30,21 +24,26 @@
     h1 {
       font-size: clamp(2rem, 8vw, 5rem);
       font-weight: 700;
-      color: #fff;
+      color: #306C77;
       letter-spacing: -0.02em;
     }
     h1 span {
-      background: linear-gradient(135deg, #4ebe98, #6cc4c8);
+      background: linear-gradient(135deg, #509B72, #4B9D91, #82C1C6);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
     }
+    .accent {
+      width: clamp(120px, 30vw, 220px);
+      height: 6px;
+      border-radius: 3px;
+      background: linear-gradient(90deg, #F6CF46, #E9A842);
+    }
   </style>
 </head>
 <body>
-  <div class="logo">
-    <img src="logo.svg" alt="Leikeskus logo">
-  </div>
+  <img class="logo" src="logo.svg" alt="Leikeskus logo">
   <h1>Hello <span>World</span></h1>
+  <div class="accent"></div>
 </body>
 </html>
