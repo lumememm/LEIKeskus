@@ -1,5 +1,22 @@
 @import 'tailwindcss';
 
+/*
+ * Monorepo source detection.
+ *
+ * Tailwind v4 auto-detects source files starting from the app that builds this
+ * stylesheet, so it never scans the shared theme package that lives in a
+ * sibling directory. The result: every utility used only inside AstroWind's
+ * theme components (md:flex, max-w-7xl, grid-cols-*, text-default, ...) is
+ * purged and the layout collapses. Declare both trees explicitly so the shared
+ * stylesheet generates every class regardless of which app builds it.
+ *
+ * Paths are relative to this file: packages/theme/src/assets/styles/
+ *   ../../                -> packages/theme/src
+ *   ../../../../../apps   -> <repo>/apps
+ */
+@source '../../**/*.{astro,html,js,jsx,ts,tsx,md,mdx,vue,svelte}';
+@source '../../../../../apps/*/src/**/*.{astro,html,js,jsx,ts,tsx,md,mdx,vue,svelte}';
+
 @plugin "@tailwindcss/typography";
 
 @variant dark (&:where(.dark, .dark *));
